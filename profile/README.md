@@ -28,79 +28,33 @@ Fuiz is under heavy development so strings often keep getting changed and added.
 
 If you want to contribute a non-trivial amount please create an issue first so we can collaborate more efficiently. At the moment I treat this repo as if I'm the solo developer. So expect stuff to be slightly janky.
 
-## [Limits](https://gitlab.com/fuiz/game/-/blob/main/config.toml)
+## Limits
 
-```toml
-[fuiz]
-max_slides_count = 100
-max_title_length = 100
-max_player_count = 1000
-
-[fuiz.multiple_choice]
-min_title_length = 0
-max_title_length = 100
-min_introduce_question = 1
-max_introduce_question = 30
-min_time_limit = 5
-max_time_limit = 240
-max_answer_count = 8
-
-[fuiz.corkboard]
-id_length = 16
-max_alt_length = 200
-
-[fuiz.answer_text]
-max_length = 100
-
-[fuiz.bingo]
-max_answer_count = 100
-```
+Limits are configured in [fuiz/game-backend/game/logic/src/settings.rs](https://gitlab.com/fuiz/game-backend/-/blob/main/game/logic/src/settings.rs).
 
 ## Hosting Fuiz Locally
 
 Create a directory for fuiz and cd into it then:
 
-### Setup Image Backend (Corkboard)
+### Setup Game Backend
 
 ```bash
-git clone https://gitlab.com/fuiz/corkboard
-cd corkboard/
-cargo run
+git clone https://gitlab.com/fuiz/game-backend
+cd game-backend/
 ```
 
-### Setup Backend Server (Hosted-Server)
-Back to the parent directory
+Run the game server:
 
 ```bash
-git clone https://gitlab.com/fuiz/hosted-server
-cd hosted-server/
-cargo run
+cargo run -p fuiz-server
+```
+
+Run the image storage server:
+
+```bash
+cargo run -p corkboard-server
 ```
 
 ### Setup Fuiz Frontend (Website)
 
-
-```bash
-git clone https://gitlab.com/fuiz/website
-cd website/
-npm install
-```
-
-Create  `.env.local` inside `website` (should be the current directory now) with:
-
-```config
-AUTH_SECRET={random string: bunx auth auth secret}
-PUBLIC_DISPLAY_PLAY_URL="127.0.0.1:5173"
-PUBLIC_PLAY_URL="http://127.0.0.1:5173"
-PUBLIC_BACKEND_URL="http://127.0.0.1:8080"
-PUBLIC_WS_URL="ws://127.0.0.1:8080"
-PUBLIC_CORKBOARD_URL="http://127.0.0.1:5040"
-```
-
-Note: some of these ports can be different depending on your environment.
-
-Start the project
-
-```
-bun run dev
-```
+Follow up the instructions at [fuiz/website](https://gitlab.com/fuiz/website).
