@@ -1,6 +1,6 @@
 # Fuiz
 
-Host live quizzes freeely
+Host live quizzes freely
 
 <img src="https://gitlab.com/fuiz/website/-/raw/main/static/favicon.svg?ref_type=heads" width="128" height="128" alt="Fuiz icon">
 
@@ -22,7 +22,7 @@ If you cannot donate, please share the word!
 
 ## Translations
 
-Fuiz is under heavy development so strings often keep getting changed and added. Nonetheless, if yoou want to add your translations, feel free to do so by creating a merge request adding your translation similar to [en.json](https://gitlab.com/fuiz/website/-/blob/main/messages/en.json).
+Fuiz is under heavy development so strings often keep getting changed and added. Nonetheless, if you want to add your translations, feel free to do so by creating a merge request adding your translation similar to [en.json](https://gitlab.com/fuiz/website/-/blob/main/messages/en.json).
 
 ## Contribution
 
@@ -32,29 +32,57 @@ If you want to contribute a non-trivial amount please create an issue first so w
 
 Limits are configured in [fuiz/game-backend/game/logic/src/settings.rs](https://gitlab.com/fuiz/game-backend/-/blob/main/game/logic/src/settings.rs).
 
-## Hosting Fuiz Locally
+## Self-Hosting
 
-Create a directory for fuiz and cd into it then:
+The easiest way to run your own instance is [fuiz/self-hosted](https://gitlab.com/fuiz/self-hosted): a Docker Compose setup with the website, the game server, the image server, and Caddy for automatic HTTPS.
 
-### Setup Game Backend
+```bash
+git clone https://gitlab.com/fuiz/self-hosted fuiz
+cd fuiz
+./generate_config.sh fuiz.example.com
+docker compose up -d
+```
+
+See its README for configuration, updates, and backups.
+
+## Running from Source
+
+Fuiz is made of three services: the website, the game server, and the image server (corkboard). Clone both repositories side by side:
 
 ```bash
 git clone https://gitlab.com/fuiz/game-backend
-cd game-backend/
+git clone https://gitlab.com/fuiz/website
 ```
 
-Run the game server:
+### Game Backend
+
+Requires Rust 1.88+. From `game-backend/`, run the game server (port 8080) and the image server (port 5040) in separate terminals:
 
 ```bash
 cargo run -p fuiz-server
 ```
 
-Run the image storage server:
-
 ```bash
 cargo run -p corkboard-server
 ```
 
-### Setup Fuiz Frontend (Website)
+### Website
 
-Follow up the instructions at [fuiz/website](https://gitlab.com/fuiz/website).
+From `website/`, create `.env.local` pointing at the two servers:
+
+```bash
+PUBLIC_DISPLAY_PLAY_URL="localhost:5173"
+PUBLIC_PLAY_URL="http://localhost:5173"
+PUBLIC_BACKEND_URL="http://localhost:8080"
+PUBLIC_WS_URL="ws://localhost:8080"
+PUBLIC_CORKBOARD_URL="http://localhost:5040"
+```
+
+Then install dependencies and start it with the Node adapter, which stores everything locally instead of on Cloudflare:
+
+```bash
+bun install
+ADAPTER=node bun run dev
+```
+
+Fuiz is now running at [localhost:5173](http://localhost:5173). See [fuiz/website](https://gitlab.com/fuiz/website) for optional features such as library publishing and Google Drive backups.
