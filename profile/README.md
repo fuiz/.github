@@ -2,9 +2,9 @@
 
 Host live quizzes freely
 
-<img src="https://gitlab.com/fuiz/website/-/raw/main/static/favicon.svg?ref_type=heads" width="128" height="128" alt="Fuiz icon">
+<img src="https://gitlab.com/fuiz/fuiz/-/raw/main/website/static/favicon.svg?ref_type=heads" width="128" height="128" alt="Fuiz icon">
 
-[![License](https://img.shields.io/gitlab/license/fuiz/website?style=for-the-badge)](https://gitlab.com/fuiz/website/-/raw/main/LICENSE)
+[![License](https://img.shields.io/gitlab/license/fuiz/fuiz?style=for-the-badge)](https://gitlab.com/fuiz/fuiz/-/raw/main/LICENSE)
 
 ## About
 
@@ -22,7 +22,7 @@ If you cannot donate, please share the word!
 
 ## Translations
 
-Fuiz is under heavy development so strings often keep getting changed and added. Nonetheless, if you want to add your translations, feel free to do so by creating a merge request adding your translation similar to [en.json](https://gitlab.com/fuiz/website/-/blob/main/messages/en.json).
+Fuiz is under heavy development so strings often keep getting changed and added. Nonetheless, if you want to add your translations, feel free to do so by creating a merge request adding your translation similar to [en.json](https://gitlab.com/fuiz/fuiz/-/blob/main/website/messages/en.json).
 
 ## Contribution
 
@@ -30,7 +30,7 @@ If you want to contribute a non-trivial amount please create an issue first so w
 
 ## Limits
 
-Limits are configured in [fuiz/game-backend/game/logic/src/settings.rs](https://gitlab.com/fuiz/game-backend/-/blob/main/game/logic/src/settings.rs).
+Limits are configured in [server/game/logic/src/settings.rs](https://gitlab.com/fuiz/fuiz/-/blob/main/server/game/logic/src/settings.rs).
 
 ## Self-Hosting
 
@@ -47,16 +47,16 @@ See its README for configuration, updates, and backups.
 
 ## Running from Source
 
-Fuiz is made of three services: the website, the game server, and the image server (corkboard). Clone both repositories side by side:
+Fuiz is made of three services: the website, the game server, and the image server (corkboard). They are in one repository:
 
 ```bash
-git clone https://gitlab.com/fuiz/game-backend
-git clone https://gitlab.com/fuiz/website
+git clone https://gitlab.com/fuiz/fuiz
+cd fuiz
 ```
 
-### Game Backend
+### Servers
 
-Requires Rust 1.88+. From `game-backend/`, run the game server (port 8080) and the image server (port 5040) in separate terminals:
+Requires Rust 1.88+. From `server/`, run the game server (port 8080) and the image server (port 5040) in separate terminals:
 
 ```bash
 cargo run -p fuiz-server
@@ -85,4 +85,4 @@ bun install
 ADAPTER=node bun run dev
 ```
 
-Fuiz is now running at [localhost:5173](http://localhost:5173). See [fuiz/website](https://gitlab.com/fuiz/website) for optional features such as library publishing and Google Drive backups.
+Fuiz is now running at [localhost:5173](http://localhost:5173). See [the website's README](https://gitlab.com/fuiz/fuiz/-/blob/main/website/README.md#developing) for optional features such as library publishing and Google Drive backups.
